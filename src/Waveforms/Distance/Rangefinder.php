@@ -4,7 +4,10 @@ namespace Waveforms\Distance;
 
 use GeneralPurposeIO\Core\MagicAliases\Circuit;
 use ReflectionClass;
-use Waveforms\Contracts\Sensors\Enums\DistanceUnit;
+use Waveforms\Contracts\Distance\DistanceUnit;
+use Waveforms\Contracts\Distance\MaxDistance;
+use Waveforms\Contracts\Distance\MeasuresDistance;
+use Waveforms\Contracts\Distance\MinDistance;
 use Waveforms\Contracts\Sensors\SensorException;
 use Waveforms\PhysicalDevices\AbstractSensor;
 

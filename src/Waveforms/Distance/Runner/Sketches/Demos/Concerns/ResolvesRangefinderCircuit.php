@@ -72,7 +72,7 @@ trait ResolvesRangefinderCircuit
     }
 
     /**
-     * Pull chip {@see \Waveforms\Distance\MinDistance}/{@see \Waveforms\Distance\MaxDistance} into sketch bar scale.
+     * Pull chip {@see \Waveforms\Contracts\Distance\MinDistance}/{@see \Waveforms\Contracts\Distance\MaxDistance} into sketch bar scale.
      */
     protected function syncRangefinderScale(): void
     {

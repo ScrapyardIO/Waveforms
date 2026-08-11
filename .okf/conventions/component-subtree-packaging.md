@@ -1,9 +1,9 @@
 ---
 type: Convention
 title: Component subtree packaging
-description: Splittable Waveforms folders use waveforms/* composer names replaced by the umbrella.
+description: Splittable Waveforms folders use waveforms/* composer names replaced by the umbrella; Core is not split.
 tags: [conventions, composer, replace]
-generated: { by: cursor-agent/grok-4.5, at: "2026-08-11T06:30:00Z" }
+generated: { by: cursor-agent/grok-4.5, at: "2026-08-11T20:00:00Z" }
 status: draft
 sources:
   - id: composer
@@ -13,19 +13,30 @@ sources:
 
 # Rule
 
-Each splittable folder under `src/Waveforms/{Component}/` needs `composer.json` + `LICENSE.md`. Umbrella `replace` maps:
+Each splittable folder under `src/Waveforms/{Component}/` **except Core** needs `composer.json` + `LICENSE.md` (+ `.gitattributes` export-ignore for packaging sidecars). Umbrella `scrapyard-io/waveforms` **replaces** those names at `self.version`.
 
-- `waveforms/sensors`
-- `waveforms/actuation`
-- `waveforms/acceleration`
-- `waveforms/distance`
-- `waveforms/environment`
-- `waveforms/input`
-- `waveforms/light`
-- `waveforms/motion`
+# Current split packages
 
-at `self.version`. Prefer requiring `scrapyard-io/waveforms` over split `waveforms/*` packages directly.
+| Folder | Package |
+|--------|---------|
+| `Contracts/` | `waveforms/contracts` |
+| `PhysicalDevices/` | `waveforms/physical-devices` |
+| `Distance/` | `waveforms/distance` |
+| `Environment/` | `waveforms/environment` |
+| `Motion/` | `waveforms/motion` |
+| `Actuation/` | `waveforms/actuation` |
+| `Fans/` | `waveforms/fans` |
+| `Servos/` | `waveforms/servos` |
+| `Potentiometers/` | `waveforms/potentiometers` |
+| `LEDs/` | `waveforms/leds` |
+
+**Not split:** `Core/` (providers / aggregate) — no `waveforms/core`.
+
+Legacy replace keys kept for BC: `waveforms/sensors`, `waveforms/acceleration`, `waveforms/input`, `waveforms/light`.
+
+Prefer requiring **`scrapyard-io/waveforms`**.
 
 # Related
 
+* [Domain wrappers](../core/domain-wrappers.md)
 * [Package (0.7)](../orientation/package.md)

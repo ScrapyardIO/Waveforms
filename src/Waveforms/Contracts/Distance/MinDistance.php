@@ -1,6 +1,6 @@
 <?php
 
-namespace Waveforms\Distance;
+namespace Waveforms\Contracts\Distance;
 
 use Attribute;
 

@@ -2,8 +2,8 @@
 
 use Waveforms\Contracts\Actuation\Interfaces\LED as LEDCircuit;
 use Waveforms\Contracts\Actuation\Interfaces\LEDShape;
-use Waveforms\Light\LED;
-use Waveforms\Light\NeoPixel;
+use Waveforms\LEDs\LED;
+use Waveforms\LEDs\NeoPixel;
 
 it('delegates single LED control', function () {
     $circuit = new class implements LEDCircuit {

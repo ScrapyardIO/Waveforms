@@ -1,8 +1,7 @@
 <?php
 
-namespace Waveforms\Distance;
+namespace Waveforms\Contracts\Distance;
 
-use Waveforms\Contracts\Sensors\Enums\DistanceUnit;
 use Waveforms\Contracts\Sensors\Contracts\DetectionIC;
 
 interface MeasuresDistance extends DetectionIC

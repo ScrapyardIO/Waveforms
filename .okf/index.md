@@ -22,8 +22,10 @@ Read this index first; open only the concepts needed for the task.
 
 * [Sensors](core/sensors.md) - Sensor registry, contracts, config.
 * [Actuation](core/actuation.md) - Actuator registry, contracts, config.
-* [Domain wrappers](core/domain-wrappers.md) - Acceleration / Distance / Environment / Input / Light / Motion.
+* [Domain wrappers](core/domain-wrappers.md) - Sensors (Distance / Environment / Motion) + actuators (Fans / Servos / Potentiometers / LEDs).
 * [Rangefinder demo sketches](core/rangefinder-demos.md) - Soft tubes/ux demos; required profile arg; UX bind-over.
+* [Motion demo sketches](core/motion-demos.md) - Accelerometer / Magnetometer OLED + canvas + UX; required profile arg.
+* [HumidityTemperature demo sketches](core/humidity-temperature-demos.md) - Climate OLED + canvas + UX; required profile arg.
 
 # Conventions
 

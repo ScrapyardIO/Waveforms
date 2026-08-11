@@ -2,8 +2,8 @@
 
 namespace Waveforms\Distance;
 
-use Waveforms\Contracts\Sensors\Enums\DistanceUnit;
-use Waveforms\Contracts\Sensors\Measurements\DistanceEvent;
+use Waveforms\Contracts\Distance\DistanceEvent;
+use Waveforms\Contracts\Distance\DistanceUnit;
 
 class ProximityData extends DistanceEvent
 {

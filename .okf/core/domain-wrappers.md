@@ -1,44 +1,78 @@
 ---
 type: Module
 title: Domain wrappers
-description: Sketch-friendly Acceleration, Distance, Environment, Input, Light, and Motion wrappers over Circuits + Sensors/Actuation contracts.
+description: Sketch-friendly sensor + actuator wrappers over capability contracts + Circuit::profile.
 resource: src/Waveforms/
 tags: [wrappers, domains, sensors, actuators, 0.7]
-generated: { by: cursor-agent/grok-4.5, at: "2026-08-11T06:30:00Z" }
+generated: { by: cursor-agent/grok-4.5, at: "2026-08-11T21:00:00Z" }
 verified: { by: null, at: null }
 status: draft
 ---
 
 # Role
 
-Domain wrappers give application / sketch code **typed verbs** (`on()`, `distance()`, `poll()`) instead of raw circuit APIs.
+Domain wrappers give application / sketch code **typed verbs** instead of raw circuit APIs.
 
-# Domains
+**Sensors**
+
+1. Chip implements a `Waveforms\Contracts\{Domain}\Measures*` capability (extends `DetectionIC` → `IntegratedCircuit`).
+2. Wrapper extends `AbstractSensor`, holds the capability, exposes sketch helpers.
+3. `Wrapper::circuit($profile)` → `Circuit::profile($profile)` + `instanceof` assert.
+
+**Actuators**
+
+1. Chip implements `Waveforms\Contracts\Actuation\Interfaces\*` (extends `IntegratedCircuit`).
+2. Wrapper extends `AbstractActuator`, holds the capability, implements `Contracts\Actuation\Actuator`.
+3. Same `::circuit($profile)` resolve pattern.
+
+# Sensor capability verbs
+
+| Contract | Verb | Units / notes |
+|----------|------|----------------|
+| `MeasuresDistance` | `distance($unit = MM)` | `Contracts\Distance\DistanceUnit`; chip converts from mm |
+| `MeasuresTemperature` | `temperature($unit = CELSIUS)` | `Sensors\Enums\TemperatureUnit` |
+| `MeasuresRelativeHumidity` | `humidity($unit = PERCENT)` | `Sensors\Enums\HumidityUnit` |
+| `MeasuresBarometricPressure` | `pressure($unit = HECTOPASCAL)` | `Sensors\Enums\PressureUnit` |
+| `MeasuresAcceleration` | `x()` / `y()` / `z()` | g |
+| `MeasuresMagneticFields` | `x()` / `y()` / `z()` | µT |
+
+# Domains on disk (0.7 reconstituting)
 
 | Domain | Namespace | Wrappers |
 |--------|-----------|----------|
-| Acceleration | `Waveforms\Acceleration` | `Accelerometer` |
-| Distance | `Waveforms\Distance` | `Rangefinder` (`distance`, `minDistance`/`maxDistance`/`distanceRange` from `#[MinDistance]`/`#[MaxDistance]` chip props), `ProximityData` |
-| Environment | `Waveforms\Environment` | `Thermometer`, `Barometer`, `Hygrometer`, `LightningSensor` |
-| Input | `Waveforms\Input` | `Button`, `ButtonPad`, `Potentiometer`, `Touch`, `Pointer`, `GameController` |
-| Light | `Waveforms\Light` | `LED`, `NeoPixel` |
-| Motion | `Waveforms\Motion` | `Fan`, `PositionalServo`, `ContinuousServo` |
+| Distance | `Waveforms\Distance` | `Rangefinder`, `ProximityData` |
+| Environment | `Waveforms\Environment` | `Thermometer`, `Hygrometer`, `Barometer`, `HumidityTemperatureSensor`, `PressureTemperatureSensor` |
+| Motion | `Waveforms\Motion` | `Accelerometer`, `Magnetometer` (**sensors only**) |
+| Fans | `Waveforms\Fans` | `Fan` |
+| Servos | `Waveforms\Servos` | `PositionalServo`, `ContinuousServo` |
+| Potentiometers | `Waveforms\Potentiometers` | `Potentiometer` |
+| LEDs | `Waveforms\LEDs` | `LED`, `NeoPixel` |
 
-# Shared construction pattern
+Combo climate wrappers require **both** capabilities on the same circuit (AHT → temp+humidity; BMP → temp+pressure). NeoSlider chips implement **both** `Potentiometer` + `LEDStrip` and qualify for `Potentiometer::circuit` / `NeoPixel::circuit`.
 
-1. Resolve a live circuit with `Circuit::profile($name)` (gpio MagicAlias).
-2. Assert it implements the matching `Waveforms\Contracts\Sensors\*` or `Waveforms\Contracts\Actuation\*` contract.
-3. Return `new static($circuit)`, or throw `SensorException` / `ActuatorException`.
+`DetectsLightingStrikes` is a marker only — AS3935 wiring later.
 
-Static helpers such as `NeoPixel::circuit('w281x-strip')` encapsulate that pattern. Direct construction remains valid when tests already hold a contract instance.
+Legacy `_src/Acceleration` Accelerometer moved to **Motion**. Umbrella still `replace`s `waveforms/acceleration` / `waveforms/light` / `waveforms/input` for BC.
 
-# Feature flags
+# IC packages implementing capabilities
 
-`config/waveforms.php` keys default to `enabled => false`. Flags gate **registry** registration (`Sensor::addSensor` / `Actuator::addActuator`) only — wrappers stay constructible via `::circuit()` regardless.
+| Package | Capabilities |
+|---------|--------------|
+| `dept-of-scrapyard-robotics/adxl34x` | Acceleration (ADXL343/345) |
+| `dept-of-scrapyard-robotics/lis3dx` | Acceleration (LIS3DH; LIS3DSH stub) |
+| `dept-of-scrapyard-robotics/msa311` | Acceleration |
+| `dept-of-scrapyard-robotics/lis3mdl` | Magnetic fields (µT) |
+| `dept-of-scrapyard-robotics/tlv493d` | Magnetic fields (µT) |
+| `dept-of-scrapyard-robotics/ahtx0` | Temperature + Relative humidity |
+| `dept-of-scrapyard-robotics/bmp` | Temperature + Barometric pressure |
+| `dept-of-scrapyard-robotics/generic-fans` | Fan |
+| `dept-of-scrapyard-robotics/generic-servos` | PositionalServo / ContinuousServo |
+| `dept-of-scrapyard-robotics/seesaw-neo-slider` | Potentiometer + LEDStrip |
+| `dept-of-scrapyard-robotics/ws281x` | LEDStrip / LEDRing / LEDJewel / LEDGrid |
 
 # Related
 
 * [Sensors](sensors.md)
 * [Actuation](actuation.md)
+* [Component subtree packaging](../conventions/component-subtree-packaging.md)
 * [Rangefinder demo sketches](rangefinder-demos.md)
-* [Package (0.7)](../orientation/package.md)

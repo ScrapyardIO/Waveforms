@@ -1,7 +1,10 @@
 {
     "name": "scrapyard-io/waveforms",
     "description": "The ScrapyardIO Sensor/Actuator Framework.",
-    "keywords": ["framework", "scrapyard-io"],
+    "keywords": [
+        "framework",
+        "scrapyard-io"
+    ],
     "license": "MIT",
     "version": "0.7.0",
     "homepage": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x",
@@ -26,14 +29,20 @@
         "scrapyard-io/ux": "^0.7.0 - binds over rangefinder-canvas-demo with a UX Scene HUD"
     },
     "replace": {
+        "waveforms/contracts": "self.version",
+        "waveforms/physical-devices": "self.version",
+        "waveforms/distance": "self.version",
+        "waveforms/environment": "self.version",
+        "waveforms/motion": "self.version",
+        "waveforms/fans": "self.version",
+        "waveforms/servos": "self.version",
+        "waveforms/potentiometers": "self.version",
+        "waveforms/leds": "self.version",
         "waveforms/sensors": "self.version",
         "waveforms/actuation": "self.version",
         "waveforms/acceleration": "self.version",
-        "waveforms/distance": "self.version",
-        "waveforms/environment": "self.version",
         "waveforms/input": "self.version",
-        "waveforms/light": "self.version",
-        "waveforms/motion": "self.version"
+        "waveforms/light": "self.version"
     },
     "require-dev": {
         "pestphp/pest": "^4"

@@ -1,6 +1,6 @@
 <?php
 
-namespace Waveforms\Contracts\Sensors\Enums;
+namespace Waveforms\Contracts\Distance;
 
 enum DistanceUnit: string
 {

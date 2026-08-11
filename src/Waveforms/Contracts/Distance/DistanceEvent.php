@@ -1,10 +1,8 @@
 <?php
 
-namespace Waveforms\Contracts\Sensors\Measurements;
+namespace Waveforms\Contracts\Distance;
 
-
-
-use Waveforms\Contracts\Sensors\Enums\DistanceUnit;
+use Waveforms\Contracts\Sensors\Measurements\SensorEvent;
 
 abstract class DistanceEvent extends SensorEvent
 {

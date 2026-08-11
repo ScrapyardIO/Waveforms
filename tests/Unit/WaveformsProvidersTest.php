@@ -4,12 +4,15 @@ namespace Waveforms\Tests\Unit;
 
 use Fabricate\Config\Repository;
 use Fabricate\Core\Machine;
-use Waveforms\Core\MagicAliases\Actuator;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
+use Waveforms\Core\MagicAliases\Actuator;
 use Waveforms\Core\Providers\WaveformsServiceProvider;
-use Waveforms\Input\InputServiceProvider;
-use Waveforms\Motion\MotionServiceProvider;
+use Waveforms\Fans\FansServiceProvider;
+use Waveforms\LEDs\LEDsServiceProvider;
+use Waveforms\Motion\MotionSensorServiceProvider;
+use Waveforms\Potentiometers\PotentiometersServiceProvider;
+use Waveforms\Servos\ServosServiceProvider;
 
 class WaveformsProvidersTest extends TestCase
 {
@@ -24,9 +27,9 @@ class WaveformsProvidersTest extends TestCase
     {
         $config = require dirname(__DIR__, 2).'/config/waveforms.php';
         $config['fan']['enabled'] = true;
-        $config['button']['enabled'] = true;
         $config['potentiometer']['enabled'] = true;
-        $config['pointer']['enabled'] = true;
+        $config['neopixel']['enabled'] = true;
+        $config['positional-servo']['enabled'] = true;
 
         $program = new Machine(dirname(__DIR__, 2));
         $program->instance('config', new Repository(['waveforms' => $config]));
@@ -42,14 +45,16 @@ class WaveformsProvidersTest extends TestCase
         };
         Actuator::swap($registry);
 
-        (new InputServiceProvider($program))->boot();
-        (new MotionServiceProvider($program))->boot();
+        (new FansServiceProvider($program))->boot();
+        (new ServosServiceProvider($program))->boot();
+        (new PotentiometersServiceProvider($program))->boot();
+        (new LEDsServiceProvider($program))->boot();
 
         self::assertSame([
-            'button' => \Waveforms\Input\Button::class,
-            'potentiometer' => \Waveforms\Input\Potentiometer::class,
-            'pointer' => \Waveforms\Input\Pointer::class,
-            'fan' => \Waveforms\Motion\Fan::class,
+            'fan' => \Waveforms\Fans\Fan::class,
+            'positional-servo' => \Waveforms\Servos\PositionalServo::class,
+            'potentiometer' => \Waveforms\Potentiometers\Potentiometer::class,
+            'neopixel' => \Waveforms\LEDs\NeoPixel::class,
         ], $registry->actuators);
     }
 
@@ -61,23 +66,23 @@ class WaveformsProvidersTest extends TestCase
             'fan',
             'positional-servo',
             'continuous-servo',
-            'button',
-            'button-pad',
+            'led',
+            'neopixel',
             'potentiometer',
-            'touch',
-            'pointer',
-            'game-controller',
         ] as $key) {
             self::assertFalse($config[$key]['enabled'], "Expected [{$key}] to default disabled.");
         }
     }
 
-    public function testWaveformsAggregateIncludesInputAndMotionProviders(): void
+    public function testWaveformsAggregateIncludesActuatorDomainProviders(): void
     {
         $providers = (new ReflectionClass(WaveformsServiceProvider::class))
             ->getDefaultProperties()['providers'];
 
-        self::assertContains(InputServiceProvider::class, $providers);
-        self::assertContains(MotionServiceProvider::class, $providers);
+        self::assertContains(FansServiceProvider::class, $providers);
+        self::assertContains(ServosServiceProvider::class, $providers);
+        self::assertContains(PotentiometersServiceProvider::class, $providers);
+        self::assertContains(LEDsServiceProvider::class, $providers);
+        self::assertContains(MotionSensorServiceProvider::class, $providers);
     }
 }
