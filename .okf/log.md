@@ -2,6 +2,7 @@
 
 ## 2026-08-11
 
+* **Update (draft)**: Website ecosystem docs `0.7.x` rewritten to match live domains / leaf requires / replace map / generic tubes+ux suggests — see [ecosystem-docs](orientation/ecosystem-docs.md). Synced via `php artisan ecosystem:sync scrapyard-io/waveforms`.
 * **Fix (draft)**: Umbrella + component composers require leaf packages only (`fabricate/{chassis,contracts,magic-aliases,nuts-and-bolts,sketches}`, `gpio/contracts`, peer `waveforms/*`) — dropped `scrapyard-io/framework` / `scrapyard-io/gpio-framework`. `replace` lists live splits (`actuation`, `contracts`, `distance`, `environment`, `fans`, `leds`, `motion`, `physical-devices`, `potentiometers`, `servos`) plus legacy BC (`sensors`, `acceleration`, `input`, `light`). Amended [package](orientation/package.md), [component-subtree-packaging](conventions/component-subtree-packaging.md).
 * **Fix (draft)**: Spelling — `Potenciometers` → `Potentiometers` (folder, `Waveforms\Potentiometers` namespace, `PotentiometersServiceProvider`, Composer `waveforms/potentiometers` replace). Class `Potentiometer` was already correct.
 * **Update (draft)**: Actuator cohort foundation — live `Contracts/Actuation` (Fan/Servo/Pot/LED*), registry + MagicAlias, wrappers under `Fans`/`Servos`/`Potentiometers`/`LEDs`, domain providers in Waveforms aggregate. Motion remains sensors-only. Amended [actuation](core/actuation.md), [domain-wrappers](core/domain-wrappers.md), [component-subtree-packaging](conventions/component-subtree-packaging.md).

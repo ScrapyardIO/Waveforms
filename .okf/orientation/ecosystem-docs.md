@@ -18,6 +18,8 @@ sources:
 
 0.7.x nav (standard eight): Overview · Requirements · Installation · Quick Start · Usage · Reference · Troubleshooting · Related.
 
+Documents live domains (`Distance` / `Environment` / `Motion` sensors, `Fans` / `Servos` / `Potentiometers` / `LEDs`), leaf Composer requires, full `replace` map (live + legacy BC), and generic tubes/ux soft demos. Deferred: human-input wrappers. Motion is sensors-only.
+
 Maintenance line: [0.6.x](https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.6.x/overview) (`ScrapyardIO\Waveforms\` + Fabricate Sensors/Actuation/Circuits).
 
 # Related
