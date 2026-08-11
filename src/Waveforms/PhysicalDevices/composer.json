@@ -3,7 +3,11 @@
     "description": "The Waveforms PhysicalDevices component (AbstractSensor / AbstractActuator).",
     "type": "library",
     "version": "0.7.0",
-    "keywords": ["framework", "scrapyard-io", "waveforms"],
+    "keywords": [
+        "framework",
+        "scrapyard-io",
+        "waveforms"
+    ],
     "license": "MIT",
     "homepage": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x",
     "support": {

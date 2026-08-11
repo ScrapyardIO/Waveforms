@@ -20,10 +20,10 @@ sources:
 | Composer | `scrapyard-io/waveforms` **0.7.0** |
 | PHP | `^8.4\|^8.5\|^8.6` |
 | Namespace | `Waveforms\` → `src/Waveforms/` |
-| Requires | `scrapyard-io/framework` `^0.7`, `scrapyard-io/gpio-framework` `^0.7` |
+| Requires | Leaf only: `fabricate/{chassis,contracts,magic-aliases,nuts-and-bolts,sketches}`, `gpio/contracts` `^0.7` — **not** kitchen-sink `scrapyard-io/framework` / `gpio-framework` |
 | Provider | Aggregate Waveforms service provider (package discovery) — includes `DistanceSensorServiceProvider` for soft demos |
 | Aliases | `Sensor`, `Actuator` (`Waveforms\Core\MagicAliases\{Sensor,Actuator}`) |
-| Suggest | `scrapyard-io/tubes`, `scrapyard-io/ux` `^0.7` (Rangefinder demos) |
+| Suggest | `scrapyard-io/tubes`, `scrapyard-io/ux` `^0.7` (OLED / canvas demos + UX HUD bind-overs) |
 
 # Owns
 
@@ -39,7 +39,9 @@ sources:
 
 # Replace map
 
-`waveforms/sensors`, `waveforms/actuation`, `waveforms/acceleration`, `waveforms/distance`, `waveforms/environment`, `waveforms/input`, `waveforms/light`, `waveforms/motion` → `self.version`.
+**Live splits:** `waveforms/actuation`, `contracts`, `distance`, `environment`, `fans`, `leds`, `motion`, `physical-devices`, `potentiometers`, `servos` → `self.version`.
+
+**Legacy BC:** `waveforms/sensors`, `acceleration`, `input`, `light` → `self.version` (no matching folder composers).
 
 # Config
 

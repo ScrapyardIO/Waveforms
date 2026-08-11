@@ -3,7 +3,11 @@
     "description": "The Waveforms Potentiometers component.",
     "type": "library",
     "version": "0.7.0",
-    "keywords": ["framework", "scrapyard-io", "waveforms"],
+    "keywords": [
+        "framework",
+        "scrapyard-io",
+        "waveforms"
+    ],
     "license": "MIT",
     "homepage": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x",
     "support": {
@@ -19,7 +23,8 @@
     ],
     "require": {
         "php": "^8.4|^8.5|^8.6",
-        "scrapyard-io/gpio-framework": "^0.7.0",
+        "fabricate/nuts-and-bolts": "^0.7.0",
+        "gpio/contracts": "^0.7.0",
         "waveforms/contracts": "^0.7.0",
         "waveforms/physical-devices": "^0.7.0"
     },

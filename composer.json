@@ -21,28 +21,32 @@
     ],
     "require": {
         "php": "^8.4|^8.5|^8.6",
-        "scrapyard-io/framework": "^0.7.0",
-        "scrapyard-io/gpio-framework": "^0.7.0"
+        "fabricate/chassis": "^0.7.0",
+        "fabricate/contracts": "^0.7.0",
+        "fabricate/magic-aliases": "^0.7.0",
+        "fabricate/nuts-and-bolts": "^0.7.0",
+        "fabricate/sketches": "^0.7.0",
+        "gpio/contracts": "^0.7.0"
     },
     "suggest": {
-        "scrapyard-io/tubes": "^0.7.0 - Rangefinder OLED / canvas demo sketches",
-        "scrapyard-io/ux": "^0.7.0 - binds over rangefinder-canvas-demo with a UX Scene HUD"
+        "scrapyard-io/tubes": "^0.7.0 - OLED / canvas demo sketches for domain wrappers",
+        "scrapyard-io/ux": "^0.7.0 - UX Scene HUD bind-overs for canvas demo sketches"
     },
     "replace": {
+        "waveforms/acceleration": "self.version",
+        "waveforms/actuation": "self.version",
         "waveforms/contracts": "self.version",
-        "waveforms/physical-devices": "self.version",
         "waveforms/distance": "self.version",
         "waveforms/environment": "self.version",
-        "waveforms/motion": "self.version",
         "waveforms/fans": "self.version",
-        "waveforms/servos": "self.version",
-        "waveforms/potentiometers": "self.version",
-        "waveforms/leds": "self.version",
-        "waveforms/sensors": "self.version",
-        "waveforms/actuation": "self.version",
-        "waveforms/acceleration": "self.version",
         "waveforms/input": "self.version",
-        "waveforms/light": "self.version"
+        "waveforms/leds": "self.version",
+        "waveforms/light": "self.version",
+        "waveforms/motion": "self.version",
+        "waveforms/physical-devices": "self.version",
+        "waveforms/potentiometers": "self.version",
+        "waveforms/sensors": "self.version",
+        "waveforms/servos": "self.version"
     },
     "require-dev": {
         "pestphp/pest": "^4"

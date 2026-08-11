@@ -3,7 +3,11 @@
     "description": "The Waveforms Actuation registry component.",
     "type": "library",
     "version": "0.7.0",
-    "keywords": ["framework", "scrapyard-io", "waveforms"],
+    "keywords": [
+        "framework",
+        "scrapyard-io",
+        "waveforms"
+    ],
     "license": "MIT",
     "homepage": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x",
     "support": {
@@ -19,7 +23,9 @@
     ],
     "require": {
         "php": "^8.4|^8.5|^8.6",
-        "scrapyard-io/framework": "^0.7.0",
+        "fabricate/chassis": "^0.7.0",
+        "fabricate/contracts": "^0.7.0",
+        "fabricate/nuts-and-bolts": "^0.7.0",
         "waveforms/contracts": "^0.7.0"
     },
     "suggest": {

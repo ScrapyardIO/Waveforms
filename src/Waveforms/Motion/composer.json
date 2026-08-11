@@ -3,7 +3,11 @@
     "description": "The Waveforms Motion component (Accelerometer, Magnetometer).",
     "type": "library",
     "version": "0.7.0",
-    "keywords": ["framework", "scrapyard-io", "waveforms"],
+    "keywords": [
+        "framework",
+        "scrapyard-io",
+        "waveforms"
+    ],
     "license": "MIT",
     "homepage": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x",
     "support": {
@@ -19,13 +23,16 @@
     ],
     "require": {
         "php": "^8.4|^8.5|^8.6",
-        "scrapyard-io/gpio-framework": "^0.7.0",
+        "fabricate/contracts": "^0.7.0",
+        "fabricate/nuts-and-bolts": "^0.7.0",
+        "fabricate/sketches": "^0.7.0",
+        "gpio/contracts": "^0.7.0",
         "waveforms/contracts": "^0.7.0",
         "waveforms/physical-devices": "^0.7.0"
     },
     "suggest": {
         "scrapyard-io/tubes": "Required at runtime for Motion OLED / canvas demo sketches",
-        "scrapyard-io/ux": "Optional — UX Scene bind-over for *-canvas-demo slugs",
+        "scrapyard-io/ux": "Optional \u2014 UX Scene bind-over for *-canvas-demo slugs",
         "scrapyard-io/waveforms": "Kitchen-sink metapackage that replaces waveforms/motion at the same version (^0.7)"
     },
     "autoload": {

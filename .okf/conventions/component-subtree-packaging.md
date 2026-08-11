@@ -34,7 +34,9 @@ Each splittable folder under `src/Waveforms/{Component}/` **except Core** needs 
 
 Legacy replace keys kept for BC: `waveforms/sensors`, `waveforms/acceleration`, `waveforms/input`, `waveforms/light`.
 
-Prefer requiring **`scrapyard-io/waveforms`**.
+Umbrella + component `composer.json` **require** leaf packages only (`fabricate/*`, `gpio/contracts`, peer `waveforms/*`) — never `scrapyard-io/framework` or `scrapyard-io/gpio-framework`.
+
+Prefer requiring **`scrapyard-io/waveforms`** (kitchen sink) or a specific `waveforms/{component}`.
 
 # Related
 
