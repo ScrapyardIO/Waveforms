@@ -1,15 +1,15 @@
 <?php
 
-namespace ScrapyardIO\Waveforms\Tests\Unit;
+namespace Waveforms\Tests\Unit;
 
 use Fabricate\Config\Repository;
 use Fabricate\Core\Machine;
-use Fabricate\NutsAndBolts\MagicAliases\Actuator;
+use Waveforms\Core\MagicAliases\Actuator;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
-use ScrapyardIO\Waveforms\Core\Providers\WaveformsServiceProvider;
-use ScrapyardIO\Waveforms\Input\InputServiceProvider;
-use ScrapyardIO\Waveforms\Motion\MotionServiceProvider;
+use Waveforms\Core\Providers\WaveformsServiceProvider;
+use Waveforms\Input\InputServiceProvider;
+use Waveforms\Motion\MotionServiceProvider;
 
 class WaveformsProvidersTest extends TestCase
 {
@@ -46,10 +46,10 @@ class WaveformsProvidersTest extends TestCase
         (new MotionServiceProvider($program))->boot();
 
         self::assertSame([
-            'button' => \ScrapyardIO\Waveforms\Input\Button::class,
-            'potentiometer' => \ScrapyardIO\Waveforms\Input\Potentiometer::class,
-            'pointer' => \ScrapyardIO\Waveforms\Input\Pointer::class,
-            'fan' => \ScrapyardIO\Waveforms\Motion\Fan::class,
+            'button' => \Waveforms\Input\Button::class,
+            'potentiometer' => \Waveforms\Input\Potentiometer::class,
+            'pointer' => \Waveforms\Input\Pointer::class,
+            'fan' => \Waveforms\Motion\Fan::class,
         ], $registry->actuators);
     }
 

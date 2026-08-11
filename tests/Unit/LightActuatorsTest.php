@@ -1,9 +1,9 @@
 <?php
 
-use Fabricate\Contracts\Actuation\Interfaces\LED as LEDCircuit;
-use Fabricate\Contracts\Actuation\Interfaces\LEDShape;
-use ScrapyardIO\Waveforms\Light\LED;
-use ScrapyardIO\Waveforms\Light\NeoPixel;
+use Waveforms\Contracts\Actuation\Interfaces\LED as LEDCircuit;
+use Waveforms\Contracts\Actuation\Interfaces\LEDShape;
+use Waveforms\Light\LED;
+use Waveforms\Light\NeoPixel;
 
 it('delegates single LED control', function () {
     $circuit = new class implements LEDCircuit {

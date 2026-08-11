@@ -1,34 +1,34 @@
 <?php
 
-namespace ScrapyardIO\Waveforms\Tests\Unit;
+namespace Waveforms\Tests\Unit;
 
-use Fabricate\Contracts\Actuation\ActuatorException;
-use Fabricate\Contracts\Actuation\HumanInput\CoordinateSpace;
-use Fabricate\Contracts\Actuation\HumanInput\GameController as GameControllerCircuit;
-use Fabricate\Contracts\Actuation\HumanInput\GameControllerAxis;
-use Fabricate\Contracts\Actuation\HumanInput\Pointer as PointerCircuit;
-use Fabricate\Contracts\Actuation\HumanInput\Touch as TouchCircuit;
-use Fabricate\Contracts\Actuation\HumanInput\TouchContact;
-use Fabricate\Contracts\Actuation\HumanInput\TouchPhase;
-use Fabricate\Contracts\Actuation\Interfaces\Button as ButtonCircuit;
-use Fabricate\Contracts\Actuation\Interfaces\ButtonPad as ButtonPadCircuit;
-use Fabricate\Contracts\Actuation\Interfaces\ContinuousServo as ContinuousServoCircuit;
-use Fabricate\Contracts\Actuation\Interfaces\Fan as FanCircuit;
-use Fabricate\Contracts\Actuation\Interfaces\PositionalServo as PositionalServoCircuit;
-use Fabricate\Contracts\Actuation\Interfaces\Potentiometer as PotentiometerCircuit;
-use Fabricate\Contracts\Circuits\IntegratedCircuit;
-use Fabricate\NutsAndBolts\MagicAliases\Circuit;
+use Waveforms\Contracts\Actuation\ActuatorException;
+use Waveforms\Contracts\Actuation\HumanInput\CoordinateSpace;
+use Waveforms\Contracts\Actuation\HumanInput\GameController as GameControllerCircuit;
+use Waveforms\Contracts\Actuation\HumanInput\GameControllerAxis;
+use Waveforms\Contracts\Actuation\HumanInput\Pointer as PointerCircuit;
+use Waveforms\Contracts\Actuation\HumanInput\Touch as TouchCircuit;
+use Waveforms\Contracts\Actuation\HumanInput\TouchContact;
+use Waveforms\Contracts\Actuation\HumanInput\TouchPhase;
+use Waveforms\Contracts\Actuation\Interfaces\Button as ButtonCircuit;
+use Waveforms\Contracts\Actuation\Interfaces\ButtonPad as ButtonPadCircuit;
+use Waveforms\Contracts\Actuation\Interfaces\ContinuousServo as ContinuousServoCircuit;
+use Waveforms\Contracts\Actuation\Interfaces\Fan as FanCircuit;
+use Waveforms\Contracts\Actuation\Interfaces\PositionalServo as PositionalServoCircuit;
+use Waveforms\Contracts\Actuation\Interfaces\Potentiometer as PotentiometerCircuit;
+use GeneralPurposeIO\Contracts\Circuits\IntegratedCircuit;
+use GeneralPurposeIO\Core\MagicAliases\Circuit;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use ScrapyardIO\Waveforms\Input\Button;
-use ScrapyardIO\Waveforms\Input\ButtonPad;
-use ScrapyardIO\Waveforms\Input\GameController;
-use ScrapyardIO\Waveforms\Input\Pointer;
-use ScrapyardIO\Waveforms\Input\Potentiometer;
-use ScrapyardIO\Waveforms\Input\Touch;
-use ScrapyardIO\Waveforms\Motion\ContinuousServo;
-use ScrapyardIO\Waveforms\Motion\Fan;
-use ScrapyardIO\Waveforms\Motion\PositionalServo;
+use Waveforms\Input\Button;
+use Waveforms\Input\ButtonPad;
+use Waveforms\Input\GameController;
+use Waveforms\Input\Pointer;
+use Waveforms\Input\Potentiometer;
+use Waveforms\Input\Touch;
+use Waveforms\Motion\ContinuousServo;
+use Waveforms\Motion\Fan;
+use Waveforms\Motion\PositionalServo;
 
 interface RumblingGameControllerCircuit extends GameControllerCircuit
 {
@@ -280,7 +280,7 @@ class WaveformsWrappersTest extends TestCase
         Circuit::swap(new class($circuit) {
             public function __construct(private IntegratedCircuit $circuit) {}
 
-            public function driver(string $driver): IntegratedCircuit
+            public function profile(string $driver): IntegratedCircuit
             {
                 return $this->circuit;
             }
@@ -293,7 +293,7 @@ class WaveformsWrappersTest extends TestCase
     public function testCircuitFactoryRejectsTheWrongContract(string $wrapper): void
     {
         Circuit::swap(new class {
-            public function driver(string $driver): IntegratedCircuit
+            public function profile(string $driver): IntegratedCircuit
             {
                 return new class implements IntegratedCircuit {
                     public function close(): void {}

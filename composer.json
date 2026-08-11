@@ -3,11 +3,12 @@
     "description": "The ScrapyardIO Sensor/Actuator Framework.",
     "keywords": ["framework", "scrapyard-io"],
     "license": "MIT",
-    "version": "0.6.0",
-    "homepage": "https://scrapyard-io.projectsaturnstudios.com",
+    "version": "0.7.0",
+    "homepage": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x",
     "support": {
-        "issues": "https://github.com/scrapyard-io/gpio-framework/issues",
-        "source": "https://github.com/scrapyard-io/gpio-framework"
+        "issues": "https://github.com/scrapyard-io/waveforms/issues",
+        "source": "https://github.com/scrapyard-io/waveforms",
+        "docs": "https://scrapyard-io.projectsaturnstudios.com/ecosystem/scrapyard-io/waveforms/0.7.x"
     },
     "authors": [
         {
@@ -17,11 +18,16 @@
     ],
     "require": {
         "php": "^8.4|^8.5|^8.6",
-        "fabricate/actuation": "^0.6.0",
-        "fabricate/sensors": "^0.6.0",
-        "fabricate/circuits": "^0.6.0"
+        "scrapyard-io/framework": "^0.7.0",
+        "scrapyard-io/gpio-framework": "^0.7.0"
+    },
+    "suggest": {
+        "scrapyard-io/tubes": "^0.7.0 - Rangefinder OLED / canvas demo sketches",
+        "scrapyard-io/ux": "^0.7.0 - binds over rangefinder-canvas-demo with a UX Scene HUD"
     },
     "replace": {
+        "waveforms/sensors": "self.version",
+        "waveforms/actuation": "self.version",
         "waveforms/acceleration": "self.version",
         "waveforms/distance": "self.version",
         "waveforms/environment": "self.version",
@@ -35,22 +41,28 @@
     "autoload": {
         "files": [],
         "psr-4": {
-            "ScrapyardIO\\Waveforms\\": "src"
+            "Waveforms\\": "src/Waveforms/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "ScrapyardIO\\Waveforms\\Tests\\": "tests/"
+            "Waveforms\\Tests\\": "tests/"
         }
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.6-dev"
+            "dev-master": "0.7.x-dev",
+            "dev-main": "0.7.x-dev",
+            "dev-0.7.x": "0.7.x-dev"
         },
         "scrapyard-io": {
             "providers": [
-                "ScrapyardIO\\Waveforms\\Core\\Providers\\WaveformsServiceProvider"
-            ]
+                "Waveforms\\Core\\Providers\\WaveformsServiceProvider"
+            ],
+            "aliases": {
+                "Sensor": "Waveforms\\Core\\MagicAliases\\Sensor",
+                "Actuator": "Waveforms\\Core\\MagicAliases\\Actuator"
+            }
         }
     },
     "config": {
